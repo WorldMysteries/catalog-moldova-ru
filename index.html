@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог молдавской литературы</title>
+<style>
+  :root{
+    --bg:#f5f6fa; --paper:#ffffff; --ink:#1b2135; --muted:#687090;
+    --accent:#0046ae; --red:#cc092f; --gold:#e0b000; --line:#dde2ef; --hero:#002f78;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0e1220;--paper:#171c30;--ink:#eaedf8;--muted:#9aa3c2;--accent:#7fa9f5;--red:#ff7d94;--gold:#f2c94c;--line:#2a3150;--hero:#050d27;}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  header{text-align:center;padding:64px 20px 52px;color:#f4f6fd;position:relative;
+    background:linear-gradient(135deg,var(--hero),#0046ae)}
+  /* флаг: вертикальные полосы синий — жёлтый — красный */
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
+    background:linear-gradient(90deg,#0046ae 0 33.3%,#ffd200 33.3% 66.6%,#cc092f 66.6% 100%)}
+  header h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:.02em}
+  header h1 span{color:#ffe36b}
+  header p{margin:0;color:#cdd8f2;font-style:italic;font-size:1.1rem}
+  .ornament{color:#ffe36b;letter-spacing:.6em;margin-top:14px}
+  nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+    padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+  nav a{color:var(--ink);text-decoration:none;padding:6px 14px;border:1px solid var(--line);
+    border-radius:999px;font-size:.95rem;transition:.2s;background:var(--paper)}
+  nav a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  #search{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);
+    color:var(--ink);font:inherit;min-width:220px}
+  #search:focus{outline:2px solid var(--gold)}
+  main{max-width:1150px;margin:0 auto;padding:30px 20px 60px}
+  section{margin-top:56px;scroll-margin-top:80px}
+  section h2{font-size:2rem;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+  section h2 .ico{font-size:1.6rem}
+  section h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .desc{color:var(--muted);margin:0 0 22px;font-style:italic}
+  .authors{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+  .author{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--accent);
+    border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:.25s}
+  .author:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.14);border-top-color:var(--red)}
+  .author h3{margin:0 0 2px;font-size:1.35rem;color:var(--accent)}
+  .years{font-size:.85rem;color:var(--muted);margin-bottom:10px;display:block}
+  .author ul{list-style:none;margin:0;padding:0}
+  .author li{border-top:1px dashed var(--line)}
+  .author li a{display:block;padding:8px 2px;color:var(--ink);text-decoration:none;transition:.2s}
+  .author li a:hover{color:var(--red);padding-left:8px}
+  .hidden{display:none!important}
+  #empty{text-align:center;color:var(--muted);margin-top:40px;display:none}
+  footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Каталог <span>молдавской литературы</span></h1>
+  <p>Разделы · писатели · произведения</p>
+  <div class="ornament">❦ ❦ ❦</div>
+</header>
+
+<nav>
+  <a href="#letopisi">Летописи и ранняя литература</a>
+  <a href="#klassika">Классика XIX века</a>
+  <a href="#poeziya">Поэзия</a>
+  <a href="#drama">Драматургия</a>
+  <a href="#xx">Проза XX века</a>
+  <input id="search" type="search" placeholder="🔍 Поиск писателя или книги…">
+</nav>
+
+<main>
+
+<section id="letopisi">
+  <h2><span class="ico">📜</span>Летописи и ранняя литература</h2>
+  <p class="desc">Историческая проза Молдавского княжества XVII–XVIII веков.</p>
+  <div class="authors">
+    <article class="author"><h3>Григоре Уреке</h3><span class="years">1590 – 1647</span>
+      <ul>
+        <li><a href="letopis-zemli-moldavskoy-ureke/">Летопись Земли Молдавской</a></li>
+      </ul></article>
+    <article class="author"><h3>Дмитрий Кантемир</h3><span class="years">1673 – 1723</span>
+      <ul>
+        <li><a href="opisanie-moldavii/">Описание Молдавии</a></li>
+        <li><a href="istoriya-vozvysheniya-i-upadka-ottomanskoy-imperii/">История возвышения и упадка Оттоманской империи</a></li>
+      </ul></article>
+  </div>
+</section>
+
+<section id="klassika">
+  <h2><span class="ico">📖</span>Классика XIX века</h2>
+  <p class="desc">Историческая проза, фольклорные сказки и воспоминания о детстве.</p>
+  <div class="authors">
+    <article class="author"><h3>Константин Негруцци</h3><span class="years">1808 – 1868</span>
+      <ul>
+        <li><a href="aleksandr-lepushnyanu/">Александр Лэпушняну</a></li>
+      </ul></article>
+    <article class="author"><h3>Ион Крянгэ</h3><span class="years">1837 – 1889</span>
+      <ul>
+        <li><a href="vospominaniya-detstva/">Воспоминания детства</a></li>
+        <li><a href="ivan-turbinka/">Иван Турбинка</a></li>
+      </ul></article>
+    <article class="author"><h3>Богдан Петричейку Хашдеу</h3><span class="years">1838 – 1907</span>
+      <ul>
+        <li><a href="razvan-i-vidra/">Разван и Видра</a></li>
+      </ul></article>
+  </div>
+</section>
+
+<section id="poeziya">
+  <h2><span class="ico">🪶</span>Поэзия</h2>
+  <p class="desc">Гимн родному языку и лирика XX века.</p>
+  <div class="authors">
+    <article class="author"><h3>Алексей Матеевич</h3><span class="years">1888 – 1917</span>
+      <ul>
+        <li><a href="nash-yazyk/">Наш язык</a></li>
+      </ul></article>
+    <article class="author"><h3>Григоре Виеру</h3><span class="years">1935 – 2009</span>
+      <ul>
+        <li><a href="izbrannye-stikhotvoreniya-viera/">Избранные стихотворения</a></li>
+      </ul></article>
+  </div>
+</section>
+
+<section id="drama">
+  <h2><span class="ico">🎭</span>Драматургия</h2>
+  <p class="desc">Историческая драма и пьесы о сельской жизни.</p>
+  <div class="authors">
+    <article class="author"><h3>Богдан Петричейку Хашдеу</h3><span class="years">1838 – 1907</span>
+      <ul>
+        <li><a href="razvan-i-vidra/">Разван и Видра</a></li>
+      </ul></article>
+    <article class="author"><h3>Ион Друцэ</h3><span class="years">1928 – 2023</span>
+      <ul>
+        <li><a href="kasa-mare/">Каса маре</a></li>
+        <li><a href="ptitsy-nashey-molodosti/">Птицы нашей молодости</a></li>
+      </ul></article>
+  </div>
+</section>
+
+<section id="xx">
+  <h2><span class="ico">⭐</span>Проза XX века</h2>
+  <p class="desc">Философская деревенская проза.</p>
+  <div class="authors">
+    <article class="author"><h3>Ион Друцэ</h3><span class="years">1928 – 2023</span>
+      <ul>
+        <li><a href="bremya-nashey-dobroty/">Бремя нашей доброты</a></li>
+        <li><a href="belaya-tserkov/">Белая церковь</a></li>
+      </ul></article>
+  </div>
+</section>
+
+<p id="empty">Ничего не найдено 📚</p>
+</main>
+
+<footer>© Каталог молдавской литературы</footer>
+
+<script>
+  const input = document.getElementById('search');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let total = 0;
+    document.querySelectorAll('section').forEach(sec => {
+      let shown = 0;
+      sec.querySelectorAll('.author').forEach(card => {
+        const authorMatch = card.querySelector('h3').textContent.toLowerCase().includes(q);
+        let any = false;
+        card.querySelectorAll('li').forEach(li => {
+          const ok = !q || authorMatch || li.textContent.toLowerCase().includes(q);
+          li.classList.toggle('hidden', !ok);
+          if (ok) any = true;
+        });
+        card.classList.toggle('hidden', !any);
+        if (any) shown++;
+      });
+      sec.classList.toggle('hidden', shown === 0);
+      total += shown;
+    });
+    document.getElementById('empty').style.display = total ? 'none' : 'block';
+  });
+</script>
+</body>
+</html>
